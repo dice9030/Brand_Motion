@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-title: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-tinta: #111111;
+  --color-crema: #fff7ed;
+  --color-noche: #14122b;
+  --color-madera-1: #e8602c;
+  --color-madera-2: #f08a3c;
+  --color-madera-osc: #b8431a;
+  --color-andino: #1e40af;
+  --color-loza: #f8fafc;
+
+  /* sabores */
+  --color-ceviche: #f2c230;
+  --color-lomo: #c8261e;
+  --color-aji: #f59e0b;
+  --color-causa: #2e7d32;
+  --color-pollo: #7c2d12;
+  --color-chicha: #4c1d95;
+  /* variantes para texto sobre crema (contraste AA) */
+  --color-lomo-osc: #a51f18;
+  --color-naranja-osc: #c2410c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-crema font-sans text-tinta antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-madera-1);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-andino);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility text-relief {
+  /* relieve de la palabra gigante (como letras de cerámica) */
+  text-shadow:
+    0 2px 0 rgb(0 0 0 / 0.08),
+    0 6px 0 rgb(0 0 0 / 0.1),
+    0 18px 40px rgb(0 0 0 / 0.22);
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
