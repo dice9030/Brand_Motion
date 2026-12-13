@@ -63,7 +63,7 @@ export function DishImage({ id, alt, label, className = '', priority, shape = 'r
 
   return (
     <img
-      src={`/img/${id}.${stage === 0 ? 'webp' : 'jpg'}`}
+      src={`${import.meta.env.BASE_URL}img/${id}.${stage === 0 ? 'webp' : 'jpg'}`}
       alt={alt}
       sizes={sizes}
       loading={priority ? 'eager' : 'lazy'}

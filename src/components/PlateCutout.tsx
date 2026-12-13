@@ -28,7 +28,7 @@ export function PlateCutout({
       <div className="absolute inset-x-[10%] bottom-[2%] h-[16%] rounded-[50%] bg-[#4a1806]/55 blur-md" />
       {stage < 2 ? (
         <img
-          src={`/img/${cutout}.${stage === 0 ? 'webp' : 'png'}`}
+          src={`${import.meta.env.BASE_URL}img/${cutout}.${stage === 0 ? 'webp' : 'png'}`}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
